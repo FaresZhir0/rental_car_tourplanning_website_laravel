@@ -7,6 +7,30 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Car rental site
+
+The customer site lets visitors browse the seeded fleet, view vehicle details, and submit booking requests. Requests are saved as pending and overlapping pending or confirmed reservations are rejected. Payment and staff-side booking management are not included yet.
+
+Visitors can plan a custom tour directly from the homepage with a selected vehicle, pickup, up to five stops, a final destination, and a live fare estimate. Address search is restricted to Tunisia; driving distance includes dispatch from Monastir to the pickup, the selected route, and the return to Monastir. The current estimate uses a 0 TND base fee plus 0.5 TND/km for each vehicle. Address and route requests are sent to OpenStreetMap Nominatim and OSRM; the public services are suitable for development and low-volume use, not guaranteed production capacity.
+
+Set `TOUR_BASE_FEE_TND` to change the fixed tour fee. Per-kilometre vehicle rates are stored on each car and set by the database seeder.
+
+To create the tables and sample cars, run:
+
+```bash
+php artisan migrate --seed
+```
+
+Then, in separate terminals, start the local server and frontend assets:
+
+```bash
+php artisan serve
+```
+
+```bash
+npm run dev
+```
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
